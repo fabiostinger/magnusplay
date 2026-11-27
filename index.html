@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MagnusPlay | Sinal de TV via internet em HD, Full HD e 4K</title>
+<meta name="description" content="Mais de 10 mil filmes, séries e canais de esportes em HD, Full HD ou 4K. Teste grátis de 12 horas e suporte no WhatsApp. Planos mensal e trimestral.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="MagnusPlay | Assista sem travar">
+<meta property="og:description" content="Mais de 10 mil filmes, séries e canais de esportes em HD, Full HD ou 4K. Teste grátis de 12 horas e suporte no WhatsApp. Planos mensal e trimestral.">
+<link rel="canonical" href="https://magnusplay.com.br/">
+<meta property="og:image" content="https://magnusplay.com.br/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B13">
+<link rel="icon" href="logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070B13;
+    --surface: #0E1626;
+    --surface-2: #131E33;
+    --line: #22304A;
+    --text: #EAF2FB;
+    --muted: #9FB0C6;
+    --blue: #2998E7;
+    --cyan: #3DD6F5;
+    --orange: #FF7A2F;
+    --amber: #F2982A;
+    --brand: linear-gradient(100deg, #2998E7 0%, #3DD6F5 45%, #FF7A2F 100%);
+    --display: "Montserrat", "Segoe UI", system-ui, sans-serif;
+    --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- header ---------- */
+  .site-header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(7, 11, 19, .88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { height: 40px; width: auto; }
+  .wordmark { font-family: var(--display); font-weight: 800; font-size: 1.4rem; letter-spacing: -.01em; }
+  .wordmark .a { color: var(--blue); }
+  .wordmark .b { color: var(--orange); }
+  .nav { display: flex; align-items: center; gap: 26px; }
+  .nav a.link { text-decoration: none; color: var(--muted); font-weight: 500; }
+  .nav a.link:hover { color: var(--text); }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px; border: 2px solid transparent;
+    font-family: var(--display); font-weight: 700; font-size: 1rem; text-decoration: none;
+    cursor: pointer; transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-orange { background: linear-gradient(100deg, var(--amber), var(--orange)); color: #1A0D02; box-shadow: 0 10px 30px -10px rgba(255,122,47,.7); }
+  .btn-blue-outline { border-color: var(--blue); color: var(--text); background: transparent; }
+  .btn-blue-outline:hover { background: rgba(41,152,231,.14); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--cyan); }
+  .btn-sm { padding: 10px 20px; font-size: .92rem; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(60% 80% at 8% 10%, rgba(41,152,231,.20), transparent 60%),
+      radial-gradient(50% 70% at 95% 85%, rgba(255,122,47,.16), transparent 60%),
+      var(--bg);
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 40px; padding-block: 88px 96px; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800; line-height: 1.05; letter-spacing: -.025em;
+    font-size: clamp(2.2rem, 4.8vw, 3.7rem); margin: 0 0 20px; max-width: 17ch;
+  }
+  .hero p.lead { color: var(--muted); font-size: 1.2rem; max-width: 52ch; margin: 0 0 34px; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .signal { position: relative; width: min(100%, 440px); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
+  .signal img { position: relative; width: 62%; z-index: 2; filter: drop-shadow(0 0 30px rgba(41,152,231,.35)); }
+  .signal .ring {
+    position: absolute; inset: 14%; border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(var(--bg), var(--bg)) padding-box, var(--brand) border-box;
+    opacity: 0; animation: ripple 4.8s ease-out infinite;
+  }
+  .signal .ring:nth-child(2) { animation-delay: 1.6s; }
+  .signal .ring:nth-child(3) { animation-delay: 3.2s; }
+  @keyframes ripple {
+    0%   { transform: scale(.55); opacity: .0; }
+    15%  { opacity: .55; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* ---------- sections ---------- */
+  section { padding-block: 88px; }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  .section-head h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; }
+  .section-head p { color: var(--muted); margin: 0; }
+
+  /* ---------- plans ---------- */
+  .plans { background: var(--surface); border-block: 1px solid var(--line); }
+  .plan-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: stretch; }
+  .plan { position: relative; border-radius: 24px; padding: 36px 34px; display: flex; flex-direction: column; }
+  .plan h3 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; margin: 0 0 4px; }
+  .plan .for { color: var(--muted); margin: 0 0 24px; }
+  .price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .price strong { font-family: var(--display); font-weight: 800; font-size: 3rem; letter-spacing: -.03em; line-height: 1; }
+  .price span { color: var(--muted); }
+  .sub { color: var(--muted); font-size: .95rem; min-height: 1.5em; margin: 0 0 24px; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; flex: 1; }
+  .plan li { display: flex; gap: 12px; align-items: flex-start; }
+  .plan li::before {
+    content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%;
+    background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23071020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+  }
+  .plan .btn { width: 100%; }
+
+  .plan.mensal { background: var(--bg); border: 2px solid var(--blue); margin-block: 28px; }
+
+  .plan.trimestral {
+    background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(140deg, var(--amber), var(--orange) 55%, #FF4D2E) border-box;
+    border: 2px solid transparent;
+    box-shadow: 0 30px 80px -30px rgba(255,122,47,.55);
+  }
+  .plan.trimestral li::before { background-color: var(--orange); }
+  .badge {
+    position: absolute; top: -16px; left: 34px;
+    background: linear-gradient(100deg, var(--amber), var(--orange)); color: #1A0D02;
+    font-family: var(--display); font-weight: 700; font-size: .9rem;
+    padding: 6px 16px; border-radius: 999px;
+  }
+  .badge[hidden] { display: none; }
+
+  /* ---------- steps ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: step; position: relative; }
+  .steps li { position: relative; padding: 0 28px 0 0; counter-increment: step; }
+  .steps li::before {
+    content: counter(step);
+    display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+    font-family: var(--display); font-weight: 800; color: var(--text);
+    background: var(--bg); border: 2px solid var(--blue); margin-bottom: 18px; position: relative; z-index: 1;
+  }
+  .steps li:nth-child(3)::before { border-color: var(--orange); }
+  .steps li:not(:last-child)::after {
+    content: ""; position: absolute; top: 22px; left: 46px; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--line));
+  }
+  .steps h3 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; margin: 0 0 6px; }
+  .steps p { color: var(--muted); margin: 0; }
+
+  /* ---------- faq ---------- */
+  .faq-wrap { max-width: 780px; }
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  details:first-of-type { border-top: 1px solid var(--line); }
+  summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px;
+    font-family: var(--display); font-weight: 700; font-size: 1.08rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--orange); font-size: 1.5rem; line-height: 1; transition: transform .2s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { color: var(--muted); margin: 12px 0 0; max-width: 62ch; }
+
+  /* ---------- final cta + footer ---------- */
+  .final { text-align: center; background: radial-gradient(60% 120% at 50% 100%, rgba(41,152,231,.18), transparent 70%), var(--bg); }
+  .final h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 12px; letter-spacing: -.02em; }
+  .final p { color: var(--muted); margin: 0 auto 28px; max-width: 46ch; }
+  footer { border-top: 1px solid var(--line); padding-block: 32px; color: var(--muted); font-size: .95rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+  .float-wa {
+    position: fixed; right: 18px; bottom: 18px; z-index: 30;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: grid; place-items: center; background: #25D366; box-shadow: 0 10px 30px -8px rgba(0,0,0,.7);
+    transition: transform .15s ease;
+  }
+  .float-wa:hover { transform: scale(1.07); }
+  .float-wa svg { width: 30px; height: 30px; fill: #fff; }
+
+
+  /* ---------- hero extra ---------- */
+  .h1-sub { display: block; margin-top: 14px; font-size: clamp(1.05rem, 2vw, 1.4rem); font-weight: 700; letter-spacing: -.005em; line-height: 1.3;
+    background: var(--brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- esportes ---------- */
+  .sports-sec { padding-block: 0 88px; }
+  .sports { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line); min-height: 320px; display: flex; align-items: center; background: var(--surface); }
+  .sports-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sports-copy { position: relative; max-width: 580px; padding: 52px 44px; background: linear-gradient(90deg, rgba(7,11,19,.95) 0%, rgba(7,11,19,.82) 70%, rgba(7,11,19,0) 100%); align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .sports-copy h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; }
+  .sports-copy p { color: var(--muted); margin: 0 0 24px; max-width: 40ch; }
+
+  /* ---------- aplicativos ---------- */
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  .app { --c: var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 150px; padding: 20px 14px; text-align: center;
+    background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 20px; font: inherit; cursor: pointer;
+    transition: border-color .2s ease, box-shadow .25s ease, transform .15s ease; }
+  .app:hover { border-color: var(--c); box-shadow: 0 0 44px -14px var(--c); transform: translateY(-2px); }
+  .app[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 44px -10px var(--c), inset 0 0 0 1px var(--c); }
+  .app .nm { font-family: var(--display); font-weight: 800; font-size: 2.1rem; line-height: 1; letter-spacing: -.02em; color: var(--c); }
+  .app .sb { font-weight: 500; color: var(--muted); }
+  .app .tile { display: grid; place-items: center; width: 100%; height: 88px; background: #fff; border-radius: 16px; padding: 10px; overflow: hidden; }
+  .app .tile img { height: 64px; width: auto; max-width: 100%; object-fit: contain; }
+  .app .ico { display: block; height: 88px; width: 88px; border-radius: 20px; object-fit: cover; }
+  .app .lbl { font-family: var(--display); font-weight: 700; font-size: .98rem; }
+  .app.soon { cursor: default; border-style: dashed; color: var(--muted); }
+  .app.soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .app.soon .plus { font-family: var(--display); font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--orange); }
+  .app-panel { margin-top: 20px; padding: 28px 30px; border-radius: 22px; background: var(--surface-2); border: 1px solid var(--c, var(--line)); display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; animation: abre .25s ease; }
+  .app-panel[hidden] { display: none; }
+  .app-panel h3 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; margin: 0 0 12px; }
+  .app-panel ol { margin: 0; padding-left: 22px; color: var(--muted); display: grid; gap: 8px; }
+  .app-panel .go { justify-self: end; }
+  @keyframes abre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) {
+    .sports-copy { max-width: none; padding: 36px 24px; background: linear-gradient(180deg, rgba(7,11,19,.92), rgba(7,11,19,.5)); }
+    .sports-sec { padding-block: 0 64px; }
+    .app-panel { grid-template-columns: 1fr; }
+    .app-panel .go { justify-self: stretch; }
+  }
+  @media (max-width: 520px) {
+    .apps { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .app { min-height: 140px; padding: 16px 10px; }
+    .app .ico { height: 76px; width: 76px; }
+    .app .tile { height: 76px; }
+    .app .tile img { height: 52px; }
+    .app .nm { font-size: 1.8rem; }
+    .app.soon { grid-column: 1 / -1; min-height: 100px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .app, .app-panel { transition: none; animation: none; } }
+
+
+  /* ---------- teste grátis ---------- */
+  .btn-trial { padding: 18px 34px; font-size: 1.1rem; background: linear-gradient(100deg, var(--amber), var(--orange)); color: #1A0D02;
+    box-shadow: 0 14px 40px -10px rgba(255,122,47,.85); animation: pulsa 2.8s ease-out infinite; }
+  @keyframes pulsa {
+    0% { box-shadow: 0 14px 40px -10px rgba(255,122,47,.85), 0 0 0 0 rgba(255,122,47,.5); }
+    70% { box-shadow: 0 14px 40px -10px rgba(255,122,47,.85), 0 0 0 18px rgba(255,122,47,0); }
+    100% { box-shadow: 0 14px 40px -10px rgba(255,122,47,.85), 0 0 0 0 rgba(255,122,47,0); }
+  }
+  .trial-sec { padding-block: 8px 56px; }
+  .trial { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 32px; border-radius: 24px; border: 2px solid transparent;
+    background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(120deg, var(--amber), var(--orange), #FF4D2E) border-box; }
+  .trial h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.3rem, 2.6vw, 1.8rem); letter-spacing: -.01em; line-height: 1.15; margin: 0 0 6px; }
+  .trial p { margin: 0; color: var(--muted); }
+  footer a { color: var(--text); }
+
+  /* ---------- aviso de cookies ---------- */
+  .cookies { position: fixed; left: 18px; bottom: 18px; z-index: 40; max-width: 480px; display: grid; gap: 14px; padding: 18px 20px; border-radius: 18px;
+    background: var(--surface-2); border: 1px solid var(--line); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8); }
+  .cookies[hidden] { display: none; }
+  .cookies p { margin: 0; font-size: .95rem; color: var(--muted); }
+  .cookies a { color: var(--text); }
+  .cookies div { display: flex; gap: 10px; justify-content: flex-end; }
+  @media (max-width: 860px) {
+    .trial { flex-direction: column; align-items: stretch; padding: 24px 22px; }
+  }
+  @media (max-width: 520px) {
+    .hero .actions .btn-trial { width: 100%; }
+    .hero .signal { width: min(46%, 170px); }
+    .hero .wrap { padding-block: 32px 48px; }
+    .cookies { right: 86px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn-trial { animation: none; } }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 64px; }
+    .signal { order: -1; width: min(70%, 300px); }
+    .hero h1 { max-width: 18ch; }
+    .plan-grid { grid-template-columns: 1fr; }
+    .plan.mensal { margin-block: 0; }
+    .steps { grid-template-columns: 1fr; gap: 32px; }
+    .steps li { padding: 0 0 0 64px; }
+    .steps li::before { position: absolute; left: 0; top: 0; margin: 0; }
+    .steps li:not(:last-child)::after { top: 46px; left: 22px; width: 2px; height: calc(100% + 32px - 46px); right: auto; background: linear-gradient(180deg, var(--blue), var(--line)); }
+    .nav a.link { display: none; }
+    section { padding-block: 64px; }
+  }
+  @media (max-width: 520px) {
+    .nav .btn { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .signal .ring { animation: none; opacity: .25; transform: scale(1); }
+    .signal .ring:nth-child(2) { transform: scale(1.2); opacity: .15; }
+    .signal .ring:nth-child(3) { display: none; }
+    .btn, .float-wa { transition: none; }
+  }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MagnusPlay", "url": "https://magnusplay.com.br", "logo": "https://magnusplay.com.br/logo.png", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-17-99168-2269", "contactType": "customer service", "availableLanguage": "Portuguese"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Clique no botão do plano. O WhatsApp abre com uma mensagem pronta para você enviar. A partir dali, a gente combina tudo na conversa."}}, {"@type": "Question", "name": "Como é feito o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "A forma de pagamento é combinada direto no WhatsApp, depois que você escolhe o plano."}}, {"@type": "Question", "name": "Tem teste grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. Você testa por 12 horas antes de assinar. Chame no WhatsApp e peça o seu teste."}}, {"@type": "Question", "name": "Funciona no meu aparelho?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona em Smart TVs (LG, Samsung e outras), Roku, Fire Stick, TV Box e outros aparelhos. Chame no WhatsApp, diga qual você usa e a gente confirma a compatibilidade antes de você pagar."}}, {"@type": "Question", "name": "Quais aplicativos posso usar?", "acceptedAnswer": {"@type": "Answer", "text": "Usamos o Pulse Player, o Zuxo Player, o IBO Player e o VU Player. Novos aplicativos entram em breve. Toque em um deles na seção de aplicativos para ver como começar."}}, {"@type": "Question", "name": "Qual a diferença entre o mensal e o trimestral?", "acceptedAnswer": {"@type": "Answer", "text": "O mensal dura 30 dias e o trimestral dura 90 dias. No trimestral você faz um único pagamento e paga menos por mês."}}, {"@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": {"@type": "Answer", "text": "É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano."}}]}</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="MagnusPlay, início">
+      <img src="logo-icon.png" alt="">
+      <span class="wordmark"><span class="a">Magnus</span><span class="b">Play</span></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="#planos">Planos</a>
+      <a class="link" href="#aplicativos">Aplicativos</a>
+      <a class="link" href="#como-funciona">Como funciona</a>
+      <a class="link" href="#duvidas">Dúvidas</a>
+      <a class="btn btn-orange btn-sm" data-wa="teste" href="#planos">Teste grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Assista sem travar. Qualidade que você vê na tela.<span class="h1-sub">E suporte que responde no WhatsApp.</span></h1>
+        <p class="lead">Mais de 10 mil conteúdos em HD, Full HD ou 4K: filmes, séries e muitos canais de esportes. Escolha o plano, chame no WhatsApp e a gente ativa com você.</p>
+        <div class="actions">
+          <a class="btn btn-trial" data-wa="teste" href="#planos">Pedir teste grátis de 12 horas</a>
+          <a class="btn btn-ghost" href="#planos">Ver planos</a>
+        </div>
+      </div>
+      <div class="signal" aria-hidden="true">
+        <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+        <img src="logo-icon.png" alt="">
+      </div>
+    </div>
+  </div>
+
+  <section class="trial-sec"><div class="wrap"><div class="trial"><div><h2>Teste grátis por 12 horas</h2><p>Veja a imagem e os canais na sua TV antes de pagar. É só chamar no WhatsApp.</p></div><a class="btn btn-trial" data-wa="teste" href="#planos">Pedir meu teste grátis</a></div></div></section>
+
+  <section class="sports-sec" id="esportes"><div class="wrap"><div class="sports"><svg class="sports-art" viewBox="0 0 1120 320" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1A38"/><stop offset="1" stop-color="#070B13"/></linearGradient><radialGradient id="gb"><stop offset="0" stop-color="#3DD6F5" stop-opacity=".55"/><stop offset="1" stop-color="#3DD6F5" stop-opacity="0"/></radialGradient><radialGradient id="go"><stop offset="0" stop-color="#FF7A2F" stop-opacity=".6"/><stop offset="1" stop-color="#FF7A2F" stop-opacity="0"/></radialGradient><radialGradient id="gw"><stop offset="0" stop-color="#FFB27A" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A2F" stop-opacity="0"/></radialGradient><linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7A2F" stop-opacity="0"/><stop offset="1" stop-color="#F2982A" stop-opacity=".9"/></linearGradient><clipPath id="pc"><path d="M0 320 L0 232 Q560 188 1120 232 L1120 320 Z"/></clipPath></defs><rect width="1120" height="320" fill="url(#sk)"/><circle cx="-8" cy="69" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="7" cy="68" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="22" cy="70" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="37" cy="72" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="52" cy="68" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="67" cy="68" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="82" cy="72" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="97" cy="72" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="112" cy="72" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="127" cy="68" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="142" cy="72" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="157" cy="71" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="172" cy="72" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="187" cy="68" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="202" cy="70" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="217" cy="72" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="232" cy="71" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="247" cy="70" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="262" cy="70" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="277" cy="69" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="292" cy="68" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="307" cy="72" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="322" cy="71" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="337" cy="68" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="352" cy="69" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="367" cy="71" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="382" cy="68" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="397" cy="70" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="412" cy="72" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="427" cy="68" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="442" cy="71" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="457" cy="68" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="472" cy="72" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="487" cy="70" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="502" cy="70" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="517" cy="70" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="532" cy="71" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="547" cy="70" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="562" cy="71" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="577" cy="68" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="592" cy="71" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="607" cy="69" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="622" cy="71" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="637" cy="69" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="652" cy="69" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="667" cy="69" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="682" cy="72" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="697" cy="70" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="712" cy="71" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="727" cy="72" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="742" cy="69" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="757" cy="71" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="772" cy="71" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="787" cy="68" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="802" cy="68" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="817" cy="69" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="832" cy="68" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="847" cy="68" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="862" cy="72" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="877" cy="72" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="892" cy="69" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="907" cy="69" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="922" cy="70" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="937" cy="71" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="952" cy="71" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="967" cy="71" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="982" cy="69" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="997" cy="70" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1012" cy="72" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="1027" cy="72" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="1042" cy="72" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="1057" cy="68" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="1072" cy="72" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1087" cy="70" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="1102" cy="69" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="1117" cy="69" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="1132" cy="69" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="-1" cy="85" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="14" cy="83" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="29" cy="85" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="44" cy="86" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="59" cy="85" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="74" cy="83" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="89" cy="84" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="104" cy="86" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="119" cy="86" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="134" cy="83" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="149" cy="86" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="164" cy="86" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="179" cy="85" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="194" cy="86" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="209" cy="84" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="224" cy="83" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="239" cy="84" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="254" cy="85" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="269" cy="83" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="284" cy="87" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="299" cy="86" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="314" cy="83" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="329" cy="85" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="344" cy="87" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="359" cy="87" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="374" cy="83" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="389" cy="86" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="404" cy="87" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="419" cy="87" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="434" cy="86" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="449" cy="84" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="464" cy="86" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="479" cy="87" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="494" cy="87" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="509" cy="83" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="524" cy="84" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="539" cy="83" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="554" cy="87" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="569" cy="86" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="584" cy="85" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="599" cy="87" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="614" cy="87" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="629" cy="84" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="644" cy="86" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="659" cy="83" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="674" cy="86" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="689" cy="85" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="704" cy="85" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="719" cy="84" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="734" cy="83" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="749" cy="84" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="764" cy="84" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="779" cy="87" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="794" cy="86" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="809" cy="85" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="824" cy="83" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="839" cy="86" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="854" cy="86" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="869" cy="87" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="884" cy="84" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="899" cy="85" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="914" cy="84" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="929" cy="86" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="944" cy="86" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="959" cy="85" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="974" cy="83" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="989" cy="86" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="1004" cy="83" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="1019" cy="85" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="1034" cy="83" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="1049" cy="86" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="1064" cy="87" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1079" cy="87" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="1094" cy="87" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="1109" cy="83" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="1124" cy="83" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="1139" cy="85" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="-8" cy="102" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="7" cy="101" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="22" cy="100" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="37" cy="100" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="52" cy="98" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="67" cy="102" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="82" cy="101" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="97" cy="101" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="112" cy="102" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="127" cy="99" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="142" cy="99" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="157" cy="98" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="172" cy="98" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="187" cy="101" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="202" cy="98" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="217" cy="102" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="232" cy="102" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="247" cy="98" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="262" cy="99" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="277" cy="98" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="292" cy="100" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="307" cy="99" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="322" cy="99" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="337" cy="98" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="352" cy="98" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="367" cy="102" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="382" cy="99" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="397" cy="98" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="412" cy="99" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="427" cy="101" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="442" cy="100" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="457" cy="98" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="472" cy="102" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="487" cy="101" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="502" cy="102" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="517" cy="98" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="532" cy="102" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="547" cy="102" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="562" cy="98" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="577" cy="99" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="592" cy="98" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="607" cy="102" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="622" cy="102" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="637" cy="101" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="652" cy="101" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="667" cy="102" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="682" cy="100" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="697" cy="99" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="712" cy="99" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="727" cy="101" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="742" cy="101" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="757" cy="98" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="772" cy="98" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="787" cy="100" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="802" cy="102" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="817" cy="98" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="832" cy="101" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="847" cy="99" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="862" cy="100" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="877" cy="101" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="892" cy="98" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="907" cy="100" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="922" cy="98" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="937" cy="98" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="952" cy="100" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="967" cy="99" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="982" cy="99" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="997" cy="100" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="1012" cy="98" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="1027" cy="99" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1042" cy="101" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="1057" cy="98" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="1072" cy="101" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="1087" cy="101" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="1102" cy="100" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="1117" cy="98" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1132" cy="101" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="-1" cy="113" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="14" cy="115" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="29" cy="116" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="44" cy="115" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="59" cy="113" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="74" cy="113" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="89" cy="114" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="104" cy="116" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="119" cy="114" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="134" cy="113" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="149" cy="117" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="164" cy="113" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="179" cy="116" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="194" cy="115" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="209" cy="117" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="224" cy="116" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="239" cy="115" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="254" cy="115" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="269" cy="115" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="284" cy="113" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="299" cy="113" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="314" cy="117" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="329" cy="115" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="344" cy="114" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="359" cy="114" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="374" cy="115" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="389" cy="115" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="404" cy="115" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="419" cy="113" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="434" cy="116" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="449" cy="116" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="464" cy="113" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="479" cy="117" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="494" cy="117" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="509" cy="113" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="524" cy="116" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="539" cy="116" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="554" cy="114" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="569" cy="116" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="584" cy="113" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="599" cy="117" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="614" cy="114" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="629" cy="114" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="644" cy="116" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="659" cy="113" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="674" cy="117" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="689" cy="114" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="704" cy="117" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="719" cy="113" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="734" cy="115" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="749" cy="116" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="764" cy="117" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="779" cy="117" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="794" cy="115" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="809" cy="116" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="824" cy="117" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="839" cy="116" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="854" cy="113" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="869" cy="116" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="884" cy="113" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="899" cy="116" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="914" cy="116" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="929" cy="116" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="944" cy="114" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="959" cy="117" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="974" cy="116" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="989" cy="114" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="1004" cy="114" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="1019" cy="113" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="1034" cy="117" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="1049" cy="116" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="1064" cy="117" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="1079" cy="113" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="1094" cy="117" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="1109" cy="113" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="1124" cy="114" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="1139" cy="115" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="-8" cy="128" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="7" cy="129" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="22" cy="128" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="37" cy="130" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="52" cy="129" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="67" cy="128" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="82" cy="130" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="97" cy="132" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="112" cy="130" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="127" cy="128" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="142" cy="129" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="157" cy="129" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="172" cy="131" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="187" cy="129" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="202" cy="128" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="217" cy="131" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="232" cy="130" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="247" cy="132" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="262" cy="130" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="277" cy="130" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="292" cy="130" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="307" cy="132" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="322" cy="128" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="337" cy="131" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="352" cy="131" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="367" cy="131" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="382" cy="129" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="397" cy="129" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="412" cy="130" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="427" cy="130" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="442" cy="132" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="457" cy="129" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="472" cy="128" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="487" cy="131" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="502" cy="129" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="517" cy="128" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="532" cy="129" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="547" cy="131" r="1.7" fill="#2998E7" opacity="0.4"/><circle cx="562" cy="129" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="577" cy="131" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="592" cy="132" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="607" cy="130" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="622" cy="132" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="637" cy="130" r="1.7" fill="#FF7A2F" opacity="0.4"/><circle cx="652" cy="129" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="667" cy="129" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="682" cy="129" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="697" cy="130" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="712" cy="130" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="727" cy="128" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="742" cy="128" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="757" cy="131" r="1.7" fill="#3DD6F5" opacity="0.15"/><circle cx="772" cy="130" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="787" cy="129" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="802" cy="129" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="817" cy="128" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="832" cy="131" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="847" cy="128" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="862" cy="129" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="877" cy="130" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="892" cy="129" r="1.7" fill="#3DD6F5" opacity="0.25"/><circle cx="907" cy="132" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="922" cy="128" r="1.7" fill="#FFFFFF" opacity="0.25"/><circle cx="937" cy="130" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="952" cy="128" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="967" cy="131" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="982" cy="128" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="997" cy="131" r="1.7" fill="#3DD6F5" opacity="0.4"/><circle cx="1012" cy="132" r="1.7" fill="#FFFFFF" opacity="0.15"/><circle cx="1027" cy="131" r="1.7" fill="#FFFFFF" opacity="0.4"/><circle cx="1042" cy="131" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1057" cy="131" r="1.7" fill="#FF7A2F" opacity="0.15"/><circle cx="1072" cy="132" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1087" cy="131" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="1102" cy="129" r="1.7" fill="#FF7A2F" opacity="0.25"/><circle cx="1117" cy="129" r="1.7" fill="#2998E7" opacity="0.15"/><circle cx="1132" cy="129" r="1.7" fill="#2998E7" opacity="0.25"/><circle cx="640" cy="70" r="120" fill="url(#gb)"/><rect x="638" y="70" width="4" height="170" fill="#22304A"/><rect x="618" y="40" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="618" y="52" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="633" y="40" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="633" y="52" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="648" y="40" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="648" y="52" width="11" height="8" rx="2" fill="#EAF2FB"/><circle cx="1040" cy="70" r="120" fill="url(#go)"/><rect x="1038" y="70" width="4" height="170" fill="#22304A"/><rect x="1018" y="40" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="1018" y="52" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="1033" y="40" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="1033" y="52" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="1048" y="40" width="11" height="8" rx="2" fill="#EAF2FB"/><rect x="1048" y="52" width="11" height="8" rx="2" fill="#EAF2FB"/><path d="M0 320 L0 232 Q560 188 1120 232 L1120 320 Z" fill="#0C2740"/><g clip-path="url(#pc)"><rect x="0" y="200" width="1120" height="11" fill="#3DD6F5" opacity=".06"/><rect x="0" y="222" width="1120" height="11" fill="#3DD6F5" opacity=".06"/><rect x="0" y="244" width="1120" height="11" fill="#3DD6F5" opacity=".06"/><rect x="0" y="266" width="1120" height="11" fill="#3DD6F5" opacity=".06"/><rect x="0" y="288" width="1120" height="11" fill="#3DD6F5" opacity=".06"/><rect x="0" y="310" width="1120" height="11" fill="#3DD6F5" opacity=".06"/><ellipse cx="860" cy="282" rx="190" ry="36" fill="none" stroke="#3DD6F5" stroke-opacity=".55" stroke-width="2"/><line x1="860" y1="210" x2="860" y2="320" stroke="#3DD6F5" stroke-opacity=".45" stroke-width="2"/><ellipse cx="860" cy="270" rx="38" ry="9" fill="#000" opacity=".35"/></g><path d="M540 228 C 680 214, 770 194, 826 188" fill="none" stroke="url(#st)" stroke-width="11" stroke-linecap="round"/><path d="M570 246 C 680 232, 770 202, 826 196" fill="none" stroke="url(#st)" stroke-width="7" stroke-linecap="round"/><path d="M600 208 C 680 194, 770 186, 826 180" fill="none" stroke="url(#st)" stroke-width="5" stroke-linecap="round"/><circle cx="860" cy="186" r="86" fill="url(#gw)"/><circle cx="860" cy="186" r="32" fill="#F4F8FC"/><polygon points="860.0,174.0 871.4,182.3 867.1,195.7 852.9,195.7 848.6,182.3" fill="#0B1A38"/><line x1="860.0" y1="174.0" x2="860.0" y2="162.0" stroke="#0B1A38" stroke-width="2.4" stroke-linecap="round"/><line x1="871.4" y1="182.3" x2="882.8" y2="178.6" stroke="#0B1A38" stroke-width="2.4" stroke-linecap="round"/><line x1="867.1" y1="195.7" x2="874.1" y2="205.4" stroke="#0B1A38" stroke-width="2.4" stroke-linecap="round"/><line x1="852.9" y1="195.7" x2="845.9" y2="205.4" stroke="#0B1A38" stroke-width="2.4" stroke-linecap="round"/><line x1="848.6" y1="182.3" x2="837.2" y2="178.6" stroke="#0B1A38" stroke-width="2.4" stroke-linecap="round"/><circle cx="860" cy="186" r="32" fill="none" stroke="#2998E7" stroke-width="2.5"/></svg><div class="sports-copy"><h2>Muitos canais de esportes</h2><p>Acompanhe seus times e campeonatos favoritos com imagem nítida, em HD, Full HD ou 4K.</p><a class="btn btn-orange" href="#planos">Ver planos</a></div></div></div></section>
+
+  <section id="planos" class="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Escolha seu plano</h2>
+        <p>Pague só pelo período que escolher. Ao clicar, você abre uma conversa no WhatsApp já com o plano selecionado.</p>
+      </div>
+      <div class="plan-grid">
+        <article class="plan mensal">
+          <h3>Mensal</h3>
+          <p class="for">Para começar e testar sem compromisso longo.</p>
+          <div class="price"><strong data-price="mensal">R$ 0,00</strong><span>/ mês</span></div>
+          <p class="sub">Renove todo mês, quando quiser.</p>
+          <ul>
+            <li>Acesso por 30 dias</li>
+            <li>Ativação guiada pelo WhatsApp</li>
+            <li>Suporte durante todo o período</li>
+          </ul>
+          <a class="btn btn-blue-outline" data-wa="mensal" href="#planos">Assinar plano mensal</a>
+        </article>
+
+        <article class="plan trimestral">
+          <span class="badge" data-badge hidden>Melhor valor</span>
+          <h3>Trimestral</h3>
+          <p class="for">Para quem já sabe que vai usar e quer pagar menos.</p>
+          <div class="price"><strong data-price="trimestral">R$ 0,00</strong><span>/ 3 meses</span></div>
+          <p class="sub" data-trimestral-sub></p>
+          <ul>
+            <li>Acesso por 90 dias</li>
+            <li>Ativação guiada pelo WhatsApp</li>
+            <li>Suporte durante todo o período</li>
+            <li>Uma renovação a cada três meses, em vez de três</li>
+          </ul>
+          <a class="btn btn-orange" data-wa="trimestral" href="#planos">Assinar plano trimestral</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="aplicativos"><div class="wrap"><div class="section-head"><h2>Aplicativos compatíveis</h2><p>Toque em um aplicativo para ver como começar. Novos aplicativos chegam em breve.</p></div><div class="apps" id="apps"></div><div class="app-panel" id="app-panel" aria-live="polite" hidden></div></div></section>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Como funciona</h2>
+        <p>Três passos, todos pelo celular.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Escolha o plano</h3>
+          <p>Mensal ou trimestral. Clique no botão do plano que combina com você.</p>
+        </li>
+        <li>
+          <h3>Fale com a gente</h3>
+          <p>O WhatsApp abre com a mensagem pronta. Só enviar e combinar o pagamento.</p>
+        </li>
+        <li>
+          <h3>Comece a assistir</h3>
+          <p>Depois da confirmação, a gente te ajuda a configurar no seu aparelho.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="duvidas" class="plans">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Dúvidas frequentes</h2>
+      </div>
+      <div class="faq-wrap">
+        <details>
+          <summary>Como faço para contratar?</summary>
+          <p>Clique no botão do plano. O WhatsApp abre com uma mensagem pronta para você enviar. A partir dali, a gente combina tudo na conversa.</p>
+        </details>
+        <details>
+          <summary>Como é feito o pagamento?</summary>
+          <p>A forma de pagamento é combinada direto no WhatsApp, depois que você escolhe o plano.</p>
+        </details>
+        <details>
+          <summary>Tem teste grátis?</summary>
+          <p>Tem. Você testa por 12 horas antes de assinar. Chame no WhatsApp e peça o seu teste.</p>
+        </details>
+        <details>
+          <summary>Funciona no meu aparelho?</summary>
+          <p>Funciona em Smart TVs (LG, Samsung e outras), Roku, Fire Stick, TV Box e outros aparelhos. Chame no WhatsApp, diga qual você usa e a gente confirma a compatibilidade antes de você pagar.</p>
+        </details>
+        <details>
+          <summary>Quais aplicativos posso usar?</summary>
+          <p>Usamos o Pulse Player, o Zuxo Player, o IBO Player e o VU Player. Novos aplicativos entram em breve. Toque em um deles na seção de aplicativos para ver como começar.</p>
+        </details>
+        <details>
+          <summary>Qual a diferença entre o mensal e o trimestral?</summary>
+          <p>O mensal dura 30 dias e o trimestral dura 90 dias. No trimestral você faz um único pagamento e paga menos por mês.</p>
+        </details>
+        <details>
+          <summary>E se eu precisar de ajuda depois?</summary>
+          <p>É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Pronto para começar?</h2>
+      <p>Envie uma mensagem e a gente responde com os próximos passos.</p>
+      <a class="btn btn-orange" data-wa="geral" href="#planos">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wordmark"><span class="a">Magnus</span><span class="b">Play</span></span>
+    <span>© <span data-year></span> MagnusPlay. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Aviso de cookies" hidden><p>Usamos cookies para medir as visitas e melhorar o site.</p><div><button class="btn btn-ghost btn-sm" type="button" data-ck="nao">Recusar</button><button class="btn btn-orange btn-sm" type="button" data-ck="sim">Aceitar</button></div></div>
+
+<a class="float-wa" data-wa="geral" href="#planos" aria-label="Chamar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.02 3C8.84 3 3 8.83 3 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.7A13 13 0 0 0 16.02 29C23.18 29 29 23.17 29 16S23.18 3 16.02 3zm0 23.8c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.96 1.01 1.06-3.86-.26-.4A10.74 10.74 0 0 1 5.2 16c0-5.96 4.86-10.8 10.82-10.8S26.8 10.04 26.8 16 21.98 26.8 16.02 26.8zm5.93-8.08c-.32-.16-1.92-.95-2.22-1.05-.3-.11-.52-.16-.73.16-.22.32-.84 1.05-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.6-1.91-1.8-2.23-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.22.05-.4-.03-.57-.08-.16-.73-1.76-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.7s1.16 3.13 1.32 3.35c.16.22 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.04.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"/></svg>
+</a>
+
+<script>
+  /* ====================================================
+     EDITE AQUI: número, preços e mensagens
+     ==================================================== */
+  const CONFIG = {
+    // Formato: 55 + DDD + número, só dígitos
+    whatsapp: "5517991682269",
+    preco: {
+      mensal: 30.00,
+      trimestral: 75.00
+    },
+    mensagem: {
+      mensal: "Olá! Quero contratar o plano MENSAL da MagnusPlay.",
+      trimestral: "Olá! Quero contratar o plano TRIMESTRAL da MagnusPlay.",
+      geral: "Olá! Vim pelo site da MagnusPlay e gostaria de mais informações.",
+      teste: "Olá! Quero pedir meu teste grátis de 12 horas da MagnusPlay."
+    },
+    appMensagem: "Olá! Quero usar o aplicativo {app} com a MagnusPlay."
+  };
+
+  // Aplicativos: para incluir um novo, copie uma linha e troque nome, sub e cor
+  const APPS = [
+    {
+      "nome": "Pulse",
+      "sub": "Player",
+      "cor": "#B46CFF",
+      "logo": "apps/pulse.png"
+    },
+    {
+      "nome": "Zuxo",
+      "sub": "Player",
+      "cor": "#22C58B",
+      "logo": "apps/zuxo.png"
+    },
+    {
+      "nome": "IBO",
+      "sub": "Player",
+      "cor": "#F0414B",
+      "logo": "apps/ibo.png",
+      "claro": true
+    },
+    {
+      "nome": "VU",
+      "sub": "Player",
+      "cor": "#E055D6",
+      "logo": "apps/vu.png",
+      "claro": true
+    }
+  ];
+
+  const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  // Links do WhatsApp
+  document.querySelectorAll("[data-wa]").forEach(el => {
+    const texto = CONFIG.mensagem[el.dataset.wa] || CONFIG.mensagem.geral;
+    el.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
+    el.target = "_blank";
+    el.rel = "noopener";
+  });
+
+  // Preços
+  document.querySelectorAll("[data-price]").forEach(el => {
+    el.textContent = brl(CONFIG.preco[el.dataset.price]);
+  });
+
+  // Economia do trimestral
+  const porMes = CONFIG.preco.trimestral / 3;
+  const economia = CONFIG.preco.mensal * 3 - CONFIG.preco.trimestral;
+  const sub = document.querySelector("[data-trimestral-sub]");
+  if (economia > 0) {
+    sub.textContent = "Sai por " + brl(porMes) + " por mês. Você economiza " + brl(economia) + ".";
+    document.querySelector("[data-badge]").hidden = false;
+  } else {
+    sub.textContent = "Sai por " + brl(porMes) + " por mês.";
+  }
+
+
+  const wa = t => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t);
+  const grid = document.getElementById("apps");
+  const panel = document.getElementById("app-panel");
+  APPS.forEach(a => {
+    const nome = a.nome + " " + a.sub;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "app";
+    b.style.setProperty("--c", a.cor);
+    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-controls", "app-panel");
+    b.innerHTML = a.logo
+      ? (a.claro ? '<span class="tile"><img src="' + a.logo + '" alt="" loading="lazy"></span>' : '<img class="ico" src="' + a.logo + '" alt="" loading="lazy">') + '<span class="lbl">' + nome + '</span>'
+      : '<span class="nm">' + a.nome + '</span><span class="sb">' + a.sub + '</span>';
+    b.addEventListener("click", () => {
+      const abrir = b.getAttribute("aria-pressed") !== "true";
+      grid.querySelectorAll(".app").forEach(x => x.setAttribute("aria-pressed", "false"));
+      if (!abrir) { panel.hidden = true; return; }
+      b.setAttribute("aria-pressed", "true");
+      panel.style.setProperty("--c", a.cor);
+      panel.innerHTML = '<div><h3>Como começar com o ' + nome + '</h3><ol>' +
+        '<li>Instale o ' + nome + ' na loja de aplicativos do seu aparelho.</li>' +
+        '<li>Chame a gente no WhatsApp pelo botão ao lado.</li>' +
+        '<li>Receba o que precisa e a gente te ajuda a configurar no app.</li></ol></div>' +
+        '<a class="btn btn-orange go" target="_blank" rel="noopener" href="' +
+        wa(CONFIG.appMensagem.replace("{app}", nome)) + '">Quero usar o ' + nome + '</a>';
+      panel.hidden = false;
+    });
+    grid.appendChild(b);
+  });
+  const soon = document.createElement("div");
+  soon.className = "app soon";
+  soon.innerHTML = '<span class="plus" aria-hidden="true">+</span><span class="lbl">Novos aplicativos chegando</span>';
+  grid.appendChild(soon);
+
+
+  /* Google Analytics: cole aqui o ID de medição (formato G-XXXXXXXXXX). Sem ele, nada é carregado. */
+  const GA_ID = "G-XXXXXXXXXX";
+  const gaAtivo = /^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== "G-XXXXXXXXXX";
+  const lerCk = () => { try { return localStorage.getItem("mp-cookies"); } catch (e) { return null; } };
+  const gravarCk = v => { try { localStorage.setItem("mp-cookies", v); } catch (e) {} };
+  function ligarGA() {
+    if (window.gtag) return;
+    const s = document.createElement("script");
+    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", GA_ID);
+  }
+  if (gaAtivo) {
+    const aviso = document.getElementById("cookies");
+    const ck = lerCk();
+    if (ck === "sim") ligarGA();
+    else if (ck === null) aviso.hidden = false;
+    aviso.querySelectorAll("[data-ck]").forEach(b => b.addEventListener("click", () => {
+      gravarCk(b.dataset.ck); aviso.hidden = true;
+      if (b.dataset.ck === "sim") ligarGA();
+    }));
+    document.addEventListener("click", e => {
+      const a = e.target.closest("[data-wa], .go");
+      if (a && window.gtag) gtag("event", "clique_whatsapp", { local: a.dataset.wa || "app" });
+    });
+  }
+
+  document.querySelector("[data-year]").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
