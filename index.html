@@ -338,6 +338,12 @@
   .extra-card.destaque { border-color: var(--orange); box-shadow: 0 24px 70px -34px rgba(255,122,47,.7); }
   @media (max-width: 860px) { .apps-extra { grid-template-columns: 1fr; } }
 
+  .stat-num { transform-origin: left center; }
+  .stat-num.tick { animation: tick .8s ease-out; }
+  @keyframes tick { 0% { transform: scale(1); filter: brightness(1); } 35% { transform: scale(1.08); filter: brightness(1.4); } 100% { transform: scale(1); filter: brightness(1); } }
+  @media (prefers-reduced-motion: reduce) { .stat-num.tick { animation: none; } }
+  .faq-wrap details p a { color: var(--cyan); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
   /* ---------- responsive ---------- */
   @media (max-width: 860px) {
     .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 64px; }
@@ -364,7 +370,7 @@
   }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MagnusPlay", "url": "https://magnusplay.com.br", "logo": "https://magnusplay.com.br/logo.png", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-17-99168-2269", "contactType": "customer service", "availableLanguage": "Portuguese"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Clique no botão do plano. O WhatsApp abre com uma mensagem pronta para você enviar. A partir dali, a gente combina tudo na conversa."}}, {"@type": "Question", "name": "Como é feito o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Os valores do site são para pagamento via PIX. A forma de pagamento é combinada direto no WhatsApp, depois que você escolhe o plano."}}, {"@type": "Question", "name": "Tem teste grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. Você testa por 12 horas antes de assinar. Chame no WhatsApp e peça o seu teste."}}, {"@type": "Question", "name": "Funciona no meu aparelho?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona em Smart TVs (LG, Samsung e outras), Roku, Fire Stick, TV Box e outros aparelhos. Chame no WhatsApp, diga qual você usa e a gente confirma a compatibilidade antes de você pagar."}}, {"@type": "Question", "name": "Quais aplicativos posso usar?", "acceptedAnswer": {"@type": "Answer", "text": "Usamos o Pulse Player, o Zuxo Player, o IBO Player e o VU Player. O Pulse e o Zuxo são gratuitos usando o nosso servidor, e o IBO e o VU têm uma taxa de ativação anual, à parte. Você também pode usar o aplicativo da sua preferência: consulte a compatibilidade pelo WhatsApp."}}, {"@type": "Question", "name": "Qual plano vale mais a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Todos dão o mesmo acesso, o que muda é o período: 1, 3, 6 ou 12 meses. Quanto maior o plano, menor o valor por mês. O de 3 meses é o recomendado para quem quer economizar sem se prender por muito tempo, e o de 12 meses tem o menor valor por mês."}}, {"@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": {"@type": "Answer", "text": "É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Clique no botão do plano. O WhatsApp abre com uma mensagem pronta para você enviar. A partir dali, a gente combina tudo na conversa."}}, {"@type": "Question", "name": "Como é feito o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Os valores do site são para pagamento via PIX. A forma de pagamento é combinada direto no WhatsApp, depois que você escolhe o plano."}}, {"@type": "Question", "name": "Tem teste grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. Você testa por 12 horas antes de assinar. Chame no WhatsApp e peça o seu teste."}}, {"@type": "Question", "name": "Funciona no meu aparelho?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona em Smart TVs (LG, Samsung e outras), Roku, Fire Stick, TV Box e outros aparelhos. Chame no WhatsApp, diga qual você usa e a gente confirma a compatibilidade antes de você pagar."}}, {"@type": "Question", "name": "Quais aplicativos posso usar?", "acceptedAnswer": {"@type": "Answer", "text": "Usamos o Pulse Player, o Zuxo Player, o IBO Player e o VU Player. O Pulse e o Zuxo são gratuitos usando o nosso servidor, e o IBO e o VU têm uma taxa de ativação anual, à parte. Você também pode usar o aplicativo da sua preferência: consulte a compatibilidade pelo WhatsApp."}}, {"@type": "Question", "name": "Qual plano vale mais a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Todos dão o mesmo acesso, o que muda é o período: 1, 3, 6 ou 12 meses. Quanto maior o plano, menor o valor por mês. O de 3 meses é o recomendado para quem quer economizar sem se prender por muito tempo, e o de 12 meses tem o menor valor por mês."}}, {"@type": "Question", "name": "Posso ser revendedor?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, com certeza! Se você quer revender a MagnusPlay, é só chamar a gente no WhatsApp para conferir os preços e as condições da revenda."}}, {"@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": {"@type": "Answer", "text": "É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano."}}]}</script>
 </head>
 <body>
 
@@ -435,7 +441,6 @@
             <li>Acesso por 3 meses</li>
             <li>Ativação guiada pelo WhatsApp</li>
             <li>Suporte durante todo o período</li>
-            <li>Uma renovação a cada três meses, em vez de três</li>
           </ul>
           <a class="btn btn-orange" data-wa="trimestral" href="#planos">Assinar 3 meses</a>
         </article>
@@ -528,6 +533,10 @@
           <p>Todos dão o mesmo acesso, o que muda é o período: 1, 3, 6 ou 12 meses. Quanto maior o plano, menor o valor por mês. O de 3 meses é o recomendado para quem quer economizar sem se prender por muito tempo, e o de 12 meses tem o menor valor por mês.</p>
         </details>
         <details>
+          <summary>Posso ser revendedor?</summary>
+          <p>Sim, com certeza! Se você quer revender a MagnusPlay, é só chamar a gente no WhatsApp para conferir os preços e as condições da revenda. <a data-wa="revenda" href="#duvidas" target="_blank" rel="noopener">Falar sobre a revenda no WhatsApp</a></p>
+        </details>
+        <details>
           <summary>E se eu precisar de ajuda depois?</summary>
           <p>É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano.</p>
         </details>
@@ -567,7 +576,7 @@
     preco: {
       mensal: 30.00,
       trimestral: 75.00,
-      semestral: 128.00,
+      semestral: 138.00,
       anual: 240.00
     },
     mensagem: {
@@ -577,6 +586,7 @@
       anual: "Olá! Quero contratar o plano de 12 MESES da MagnusPlay.",
       compat: "Olá! Quero usar outro aplicativo com a MagnusPlay. Pode me ajudar a ver se é compatível? Nome do aplicativo:",
       ativar: "Olá! Já tenho um aplicativo e quero ativá-lo com a MagnusPlay.\nNome do aplicativo: \nMAC: ",
+      revenda: "Olá! Quero ser revendedor da MagnusPlay. Pode me passar os preços e as condições da revenda?",
       geral: "Olá! Vim pelo site da MagnusPlay e gostaria de mais informações.",
       teste: "Olá! Quero pedir meu teste grátis de 12 horas da MagnusPlay."
     },
@@ -707,16 +717,26 @@
     });
   }
 
-  /* contador do destaque: sobe de 0 até 10.000 quando o site abre */
+  /* contador do destaque: sobe de 0 até 10.000 ao abrir e depois ganha +1 a cada minuto com o site aberto */
   (function () {
     const el = document.getElementById("contador");
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const alvo = Number(el.dataset.alvo), t0 = performance.now(), dur = 3200;
+    if (!el) return;
+    let valor = Number(el.dataset.alvo);
+    const mostrar = () => { el.textContent = valor.toLocaleString("pt-BR"); };
+    const relogio = () => {
+      setInterval(() => {
+        if (document.hidden) return;
+        valor += 1; mostrar();
+        el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+      }, 60000);
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { relogio(); return; }
+    const t0 = performance.now(), dur = 3200;
     el.textContent = "0";
     const passo = agora => {
       const p = Math.min(1, (agora - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(alvo * e).toLocaleString("pt-BR");
-      if (p < 1) requestAnimationFrame(passo);
+      el.textContent = Math.round(valor * e).toLocaleString("pt-BR");
+      if (p < 1) requestAnimationFrame(passo); else relogio();
     };
     requestAnimationFrame(passo);
   })();
