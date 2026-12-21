@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MagnusPlay | Mais de 10 mil filmes, séries e canais de TV</title>
-<meta name="description" content="Mais de 10 mil conteúdos entre filmes, séries e canais de TV, no celular, na TV e no computador. Teste grátis de 12 horas e suporte no WhatsApp.">
+<title>MagnusPlay | Mais de 25 mil filmes, séries e canais de TV</title>
+<meta name="description" content="Mais de 25 mil conteúdos entre filmes, séries e canais de TV, no celular, na TV e no computador. Teste grátis de 12 horas e suporte no WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="MagnusPlay | Qualidade que você vê na tela">
-<meta property="og:description" content="Mais de 10 mil conteúdos entre filmes, séries e canais de TV, no celular, na TV e no computador. Teste grátis de 12 horas e suporte no WhatsApp.">
+<meta property="og:description" content="Mais de 25 mil conteúdos entre filmes, séries e canais de TV, no celular, na TV e no computador. Teste grátis de 12 horas e suporte no WhatsApp.">
 <link rel="canonical" href="https://magnusplay.com.br/">
 <meta property="og:image" content="https://magnusplay.com.br/og-compartilhar-3.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -296,7 +296,7 @@
   .hero-devices .ring:nth-child(3) { animation-delay: 3.2s; }
   @media (prefers-reduced-motion: reduce) { .hero-devices .ring { animation: none; opacity: .2; } .hero-devices .ring:nth-child(n+2) { display: none; } }
 
-  /* ---------- destaque dos 10 mil ---------- */
+  /* ---------- destaque dos 25 mil ---------- */
   .stat { display: flex; align-items: center; gap: 22px; width: fit-content; max-width: 100%; margin: 0 0 26px; padding: 18px 26px; border-radius: 22px;
     background: linear-gradient(120deg, rgba(41,152,231,.16), rgba(255,122,47,.13)); border: 1px solid #2B3F61; box-shadow: 0 18px 50px -24px rgba(41,152,231,.7); }
   .stat-label { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
@@ -344,6 +344,19 @@
   @media (prefers-reduced-motion: reduce) { .stat-num.tick { animation: none; } }
   .faq-wrap details p a { color: var(--cyan); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
+  /* ---------- novos aplicativos ---------- */
+  @media (min-width: 861px) { .apps { grid-template-columns: repeat(4, minmax(0, 1fr)); } .app.soon { grid-column: span 2; } }
+  .app .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .tag.breve-tag { color: #E9C25B; background: rgba(224,178,74,.12); border: 1px solid rgba(224,178,74,.6); }
+  .app .ico.largo { height: auto; width: 150px; max-width: 100%; object-fit: contain; margin: 10px 0; border-radius: 14px; }
+  .app.breve { position: relative; border-color: rgba(224,178,74,.7); background: radial-gradient(circle at 50% 0%, rgba(168,85,247,.28), transparent 68%), var(--surface); animation: aura 3.2s ease-in-out infinite; }
+  @keyframes aura {
+    0%, 100% { box-shadow: 0 0 24px -6px rgba(168,85,247,.6), 0 0 0 1px rgba(224,178,74,.5); }
+    50% { box-shadow: 0 0 58px 2px rgba(168,85,247,.85), 0 0 0 1px rgba(224,178,74,.95); }
+  }
+  .breve-txt { margin: 0 0 4px; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .app.breve { animation: none; box-shadow: 0 0 34px -4px rgba(168,85,247,.7); } }
+
   /* ---------- responsive ---------- */
   @media (max-width: 860px) {
     .hero .wrap { grid-template-columns: 1fr; padding-block: 56px 64px; }
@@ -370,7 +383,7 @@
   }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MagnusPlay", "url": "https://magnusplay.com.br", "logo": "https://magnusplay.com.br/logo.png", "contactPoint": {"@type": "ContactPoint", "telephone": "+55-17-99168-2269", "contactType": "customer service", "availableLanguage": "Portuguese"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Clique no botão do plano. O WhatsApp abre com uma mensagem pronta para você enviar. A partir dali, a gente combina tudo na conversa."}}, {"@type": "Question", "name": "Como é feito o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Os valores do site são para pagamento via PIX. A forma de pagamento é combinada direto no WhatsApp, depois que você escolhe o plano."}}, {"@type": "Question", "name": "Tem teste grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. Você testa por 12 horas antes de assinar. Chame no WhatsApp e peça o seu teste."}}, {"@type": "Question", "name": "Funciona no meu aparelho?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona em Smart TVs (LG, Samsung e outras), Roku, Fire Stick, TV Box e outros aparelhos. Chame no WhatsApp, diga qual você usa e a gente confirma a compatibilidade antes de você pagar."}}, {"@type": "Question", "name": "Quais aplicativos posso usar?", "acceptedAnswer": {"@type": "Answer", "text": "Usamos o Pulse Player, o Zuxo Player, o IBO Player e o VU Player. O Pulse e o Zuxo são gratuitos usando o nosso servidor, e o IBO e o VU têm uma taxa de ativação anual, à parte. Você também pode usar o aplicativo da sua preferência: consulte a compatibilidade pelo WhatsApp."}}, {"@type": "Question", "name": "Qual plano vale mais a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Todos dão o mesmo acesso, o que muda é o período: 1, 3, 6 ou 12 meses. Quanto maior o plano, menor o valor por mês. O de 3 meses é o recomendado para quem quer economizar sem se prender por muito tempo, e o de 12 meses tem o menor valor por mês."}}, {"@type": "Question", "name": "Posso ser revendedor?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, com certeza! Se você quer revender a MagnusPlay, é só chamar a gente no WhatsApp para conferir os preços e as condições da revenda."}}, {"@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": {"@type": "Answer", "text": "É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço para contratar?", "acceptedAnswer": {"@type": "Answer", "text": "Clique no botão do plano. O WhatsApp abre com uma mensagem pronta para você enviar. A partir dali, a gente combina tudo na conversa."}}, {"@type": "Question", "name": "Como é feito o pagamento?", "acceptedAnswer": {"@type": "Answer", "text": "Os valores do site são para pagamento via PIX. A forma de pagamento é combinada direto no WhatsApp, depois que você escolhe o plano."}}, {"@type": "Question", "name": "Tem teste grátis?", "acceptedAnswer": {"@type": "Answer", "text": "Tem. Você testa por 12 horas antes de assinar. Chame no WhatsApp e peça o seu teste."}}, {"@type": "Question", "name": "Funciona no meu aparelho?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona em Smart TVs (LG, Samsung e outras), Roku, Fire Stick, TV Box e outros aparelhos. Chame no WhatsApp, diga qual você usa e a gente confirma a compatibilidade antes de você pagar."}}, {"@type": "Question", "name": "Quais aplicativos posso usar?", "acceptedAnswer": {"@type": "Answer", "text": "Usamos o Pulse Player, o Zuxo Player, o IBO Player, o VU Player e o MUV Player. O Pulse e o Zuxo são gratuitos usando o nosso servidor, e o Invicto Player, também gratuito, chega em breve. O IBO, o VU e o MUV têm uma taxa de ativação anual, à parte. Você também pode usar o aplicativo da sua preferência: consulte a compatibilidade pelo WhatsApp."}}, {"@type": "Question", "name": "Qual plano vale mais a pena?", "acceptedAnswer": {"@type": "Answer", "text": "Todos dão o mesmo acesso, o que muda é o período: 1, 3, 6 ou 12 meses. Quanto maior o plano, menor o valor por mês. O de 3 meses é o recomendado para quem quer economizar sem se prender por muito tempo, e o de 12 meses tem o menor valor por mês."}}, {"@type": "Question", "name": "Posso ser revendedor?", "acceptedAnswer": {"@type": "Answer", "text": "Sim, com certeza! Se você quer revender a MagnusPlay, é só chamar a gente no WhatsApp para conferir os preços e as condições da revenda."}}, {"@type": "Question", "name": "E se eu precisar de ajuda depois?", "acceptedAnswer": {"@type": "Answer", "text": "É só chamar no mesmo WhatsApp. O suporte vale durante todo o período do seu plano."}}]}</script>
 </head>
 <body>
 
@@ -395,7 +408,7 @@
     <div class="wrap">
       <div>
         <h1>Qualidade que você vê na tela.<span class="h1-mid">Assista onde quiser.</span><span class="h1-sub">Na TV, no celular ou no computador.</span></h1>
-        <div class="stat"><div><span class="stat-label">Mais de</span><span class="stat-num" id="contador" data-alvo="10000">10.000</span></div><span class="stat-sep" aria-hidden="true"></span><p class="stat-txt"><strong>conteúdos</strong> entre filmes, séries e canais de TV</p></div>
+        <div class="stat"><div><span class="stat-label">Mais de</span><span class="stat-num" id="contador" data-alvo="25000">25.000</span></div><span class="stat-sep" aria-hidden="true"></span><p class="stat-txt"><strong>conteúdos</strong> entre filmes, séries e canais de TV</p></div>
         <p class="lead">Em casa ou onde você estiver, com suporte no WhatsApp do começo ao fim. Escolha o plano e a gente ativa com você.</p>
         <div class="actions">
           <a class="btn btn-trial" data-wa="teste" href="#planos">Pedir teste grátis de 12 horas</a>
@@ -526,7 +539,7 @@
         </details>
         <details>
           <summary>Quais aplicativos posso usar?</summary>
-          <p>Usamos o Pulse Player, o Zuxo Player, o IBO Player e o VU Player. O Pulse e o Zuxo são gratuitos usando o nosso servidor, e o IBO e o VU têm uma taxa de ativação anual, à parte. Você também pode usar o aplicativo da sua preferência: consulte a compatibilidade pelo WhatsApp.</p>
+          <p>Usamos o Pulse Player, o Zuxo Player, o IBO Player, o VU Player e o MUV Player. O Pulse e o Zuxo são gratuitos usando o nosso servidor, e o Invicto Player, também gratuito, chega em breve. O IBO, o VU e o MUV têm uma taxa de ativação anual, à parte. Você também pode usar o aplicativo da sua preferência: consulte a compatibilidade pelo WhatsApp.</p>
         </details>
         <details>
           <summary>Qual plano vale mais a pena?</summary>
@@ -587,6 +600,7 @@
       compat: "Olá! Quero usar outro aplicativo com a MagnusPlay. Pode me ajudar a ver se é compatível? Nome do aplicativo:",
       ativar: "Olá! Já tenho um aplicativo e quero ativá-lo com a MagnusPlay.\nNome do aplicativo: \nMAC: ",
       revenda: "Olá! Quero ser revendedor da MagnusPlay. Pode me passar os preços e as condições da revenda?",
+      invicto: "Olá! Quero ser avisado quando o Invicto Player for lançado.",
       geral: "Olá! Vim pelo site da MagnusPlay e gostaria de mais informações.",
       teste: "Olá! Quero pedir meu teste grátis de 12 horas da MagnusPlay."
     },
@@ -610,6 +624,14 @@
       "logo": "apps/zuxo.png"
     },
     {
+      "nome": "Invicto",
+      "tipo": "gratis",
+      "breve": true,
+      "sub": "Player",
+      "cor": "#B46CFF",
+      "logo": "apps/invicto.png"
+    },
+    {
       "nome": "IBO",
       "tipo": "pago",
       "sub": "Player",
@@ -624,6 +646,14 @@
       "cor": "#E055D6",
       "logo": "apps/vu.png",
       "claro": true
+    },
+    {
+      "nome": "MUV",
+      "tipo": "pago",
+      "sub": "Player",
+      "cor": "#9B5CFF",
+      "logo": "apps/muv.png",
+      "largo": true
     }
   ];
 
@@ -659,8 +689,9 @@
     b.style.setProperty("--c", a.cor);
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-controls", "app-panel");
+    if (a.breve) b.classList.add("breve");
     b.innerHTML = a.logo
-      ? (a.claro ? '<span class="tile"><img src="' + a.logo + '" alt="" loading="lazy"></span>' : '<img class="ico" src="' + a.logo + '" alt="" loading="lazy">') + '<span class="lbl">' + nome + '</span>'
+      ? (a.claro ? '<span class="tile"><img src="' + a.logo + '" alt="" loading="lazy"></span>' : '<img class="ico' + (a.largo ? ' largo' : '') + '" src="' + a.logo + '" alt="" loading="lazy">') + '<span class="lbl">' + nome + '</span>'
       : '<span class="nm">' + a.nome + '</span><span class="sb">' + a.sub + '</span>';
     b.addEventListener("click", () => {
       const abrir = b.getAttribute("aria-pressed") !== "true";
@@ -668,10 +699,15 @@
       if (!abrir) { panel.hidden = true; return; }
       b.setAttribute("aria-pressed", "true");
       panel.style.setProperty("--c", a.cor);
-      const nota = a.tipo === "gratis"
+      const nota = a.breve
+        ? '<p class="nota ok"><strong>Gratuito.</strong> Ao usar o nosso servidor, você não vai pagar nada pelo aplicativo quando ele for lançado.</p>'
+        : a.tipo === "gratis"
         ? '<p class="nota ok"><strong>Gratuito.</strong> Ao usar o nosso servidor, você não paga nada pelo aplicativo.</p>'
         : '<p class="nota"><strong>Ativação anual à parte.</strong> Este aplicativo tem uma taxa de ativação por ano, cobrada separadamente do valor do sinal.</p>';
-      panel.innerHTML = '<div><h3>Como começar com o ' + nome + '</h3><ol>' +
+      panel.innerHTML = a.breve ? ('<div><h3>' + nome + ', chegando em breve</h3>' +
+        '<p class="breve-txt">É o aplicativo parceiro que será lançado em breve. Quer ser avisado assim que ele estiver disponível? Chame a gente no WhatsApp.</p>' + nota + '</div>' +
+        '<a class="btn btn-orange go" target="_blank" rel="noopener" href="' + wa(CONFIG.mensagem.invicto) + '">Quero ser avisado</a>')
+        : '<div><h3>Como começar com o ' + nome + '</h3><ol>' +
         '<li>Instale o ' + nome + ' na loja de aplicativos do seu aparelho.</li>' +
         '<li>Chame a gente no WhatsApp pelo botão ao lado.</li>' +
         '<li>Receba o que precisa e a gente te ajuda a configurar no app.</li></ol>' + nota + '</div>' +
@@ -679,7 +715,11 @@
         wa(CONFIG.appMensagem.replace("{app}", nome)) + '">Quero usar o ' + nome + '</a>';
       panel.hidden = false;
     });
-    if (a.tipo) b.insertAdjacentHTML("beforeend", '<span class="tag ' + a.tipo + '">' + (a.tipo === "gratis" ? "Grátis" : "Ativação à parte") + '</span>');
+    if (a.tipo) {
+      let t = '<span class="tags"><span class="tag ' + a.tipo + '">' + (a.tipo === "gratis" ? "Grátis" : "Ativação à parte") + '</span>';
+      if (a.breve) t += '<span class="tag breve-tag">Em breve</span>';
+      b.insertAdjacentHTML("beforeend", t + '</span>');
+    }
     grid.appendChild(b);
   });
   const soon = document.createElement("div");
@@ -717,7 +757,7 @@
     });
   }
 
-  /* contador do destaque: sobe de 0 até 10.000 ao abrir e depois ganha +1 a cada minuto com o site aberto */
+  /* contador do destaque: sobe de 0 até 25.000 ao abrir e depois ganha +1 a cada 5 segundos com o site aberto */
   (function () {
     const el = document.getElementById("contador");
     if (!el) return;
@@ -728,7 +768,7 @@
         if (document.hidden) return;
         valor += 1; mostrar();
         el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
-      }, 60000);
+      }, 5000);
     };
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { relogio(); return; }
     const t0 = performance.now(), dur = 3200;
